@@ -4,12 +4,17 @@ backend:
   name: github
   repo: EthanZhung/EthanBlog
   branch: main
+  squash_merges: true
   commit_messages:
     create: "新增文章：{{slug}}"
     update: "更新文章：{{slug}}"
     delete: "刪除文章：{{slug}}"
     uploadMedia: "上傳圖片：{{path}}"
     deleteMedia: "刪除圖片：{{path}}"
+
+# 草稿審核模式：儲存時先建立草稿（GitHub 上的 PR），按「發佈」才會合併到 main 上線
+# 草稿建立或更新時，GitHub Action 會自動 AI 校稿並把建議貼在 PR 留言
+publish_mode: editorial_workflow
 
 site_url: https://ethanzhung.github.io/EthanBlog/
 display_url: https://ethanzhung.github.io/EthanBlog/
@@ -66,6 +71,7 @@ collections:
 
   - name: settings
     label: 設定
+    publish_mode: simple   # 標籤清單直接儲存，不走審核，新增後馬上能在文章中選
     files:
       - name: tags
         label: 標籤管理

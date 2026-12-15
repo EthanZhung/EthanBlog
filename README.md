@@ -31,19 +31,33 @@ bundle install && bundle exec jekyll serve
 
 網址：<https://ethanzhung.github.io/EthanBlog/admin/>
 
-後台使用 [Sveltia CMS](https://github.com/sveltia/sveltia-cms)，**權限由 GitHub 控管**：只有對 `EthanZhung/EthanBlog` 有寫入權限的帳號能儲存變更，其他人即使打開後台也無法修改。每次儲存都會直接 commit 到 `main`，GitHub Pages 約 1 分鐘後更新網站。
+後台使用 [Sveltia CMS](https://github.com/sveltia/sveltia-cms)，**權限由 GitHub 控管**：只有對 `EthanZhung/EthanBlog` 有寫入權限的帳號能儲存變更，其他人即使打開後台也無法修改。採用**草稿審核模式**：儲存只會建立草稿，按「發佈」才會上線，GitHub Pages 約 1 分鐘後更新網站。
 
 ### 第一次登入
 
 1. 到 GitHub → Settings → Developer settings → [Fine-grained tokens](https://github.com/settings/personal-access-tokens/new) 建立 token：
    - Repository access：只選 `EthanZhung/EthanBlog`
-   - Permissions → Repository → **Contents：Read and write**
+   - Permissions → Repository → **Contents：Read and write**、**Pull requests：Read and write**（草稿審核模式需要）
 2. 打開後台，選 **Sign In Using Access Token**，貼上 token。
 3. 登入後，在同一台瀏覽器瀏覽部落格時，文章標題下會出現「✎ 編輯這篇文章」，導覽列也會出現「✎ 管理」；未登入的訪客看不到。
 
 ### 開放別人編輯
 
 到倉庫 Settings → Collaborators 邀請對方（需 Write 權限），對方用自己的 token 登入即可。移除 Collaborator 就會立刻失去編輯權限。
+
+### 草稿審核流程
+
+1. 新增或修改文章後按「儲存」：建立草稿（在 GitHub 上是一個 PR），網站不會變動。
+2. 在後台上方的「工作流程（Workflow）」看板，可以把草稿拖到「審核中」→「待發佈」。
+3. 確認無誤後按「發佈」，草稿合併到 `main`，網站約 1 分鐘後更新。
+
+「標籤管理」不走審核，儲存後立即生效。
+
+### AI 校稿
+
+草稿建立或更新時，GitHub Action（`.github/workflows/ai-proofread.yml`）會自動用 Claude 校對有變動的文章，找出錯字、語病、標點與用詞不一致，結果貼在該草稿 PR 的留言（到 GitHub 倉庫的 Pull requests 頁面查看）。AI 只給建議，不會修改文章。
+
+啟用方式：到 [Claude Console](https://platform.claude.com/) 建立 API key，然後在倉庫 Settings → Secrets and variables → Actions 新增 secret，名稱 `ANTHROPIC_API_KEY`。沒設定時會自動略過校稿，不影響發佈。每次校稿會依文章長度產生 API 費用。
 
 ### 標籤
 
