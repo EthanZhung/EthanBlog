@@ -24,7 +24,7 @@ dpkg -l | grep ssh
 
 從圖中可以看到預設的安裝套件只有openssh-client，因此無法從外部連入，需要再額外安裝openssh-server當作伺服器。
 
-![](/ethanblog.github.io/images/posts/7ba53fd0/01.png)
+![](../../../../images/posts/7ba53fd0/01.png)
 
 ## 🔸安裝SSH-Server
 
@@ -51,7 +51,7 @@ dpkg -l | grep ssh
 
 在套件列表中，就可以看出額外增加的openssh-server與openssh-sftp-server套件。
 
-![](/ethanblog.github.io/images/posts/7ba53fd0/02.png)
+![](../../../../images/posts/7ba53fd0/02.png)
 
 當套件安裝完成後，如果需要查看SSH狀態可以輸入：
 
@@ -61,7 +61,7 @@ sudo systemctl status ssh
 
 如果SSH啟動成功的話，狀態會顯示為`active (running)`：
 
-![](/ethanblog.github.io/images/posts/7ba53fd0/03.png)
+![](../../../../images/posts/7ba53fd0/03.png)
 
 此外，如果需要開機時自動開啟SSH服務，可以輸入以下指令：
 
@@ -78,7 +78,7 @@ sudo systemctl start ssh
 sudo apt install net-tools
 ```
 
-![](/ethanblog.github.io/images/posts/7ba53fd0/04.png)
+![](../../../../images/posts/7ba53fd0/04.png)
 
 到此，已經完成SSH伺服器的架設，當需要從外部連線時(僅限區網)，輸入IP即可進入。
 
@@ -88,7 +88,7 @@ Putty是一款整合的虛擬終端、系統控制台和網路檔案傳輸為一
 
 安裝完成後，開啟Putty，進入GUI介面，可以看到Host Name的欄位，當需要連線時，只需要輸入先前所查詢的IP位置即可進行終端連線。
 
-![](/ethanblog.github.io/images/posts/7ba53fd0/05.png)
+![](../../../../images/posts/7ba53fd0/05.png)
 
 ## 🔸總結
 
@@ -96,6 +96,6 @@ Putty是一款整合的虛擬終端、系統控制台和網路檔案傳輸為一
 
 ## 🔸延伸閱讀：
 
-[在 Window10 上使用 RealVNC 遠端控制 Ubuntu18.04](/ethanblog.github.io/2023/01/03/在-window10-上使用-realvnc-遠端控制-ubuntu18-04/)
+[在 Window10 上使用 RealVNC 遠端控制 Ubuntu18.04](../../../../2023/01/03/在-window10-上使用-realvnc-遠端控制-ubuntu18-04/)
 
-[在 Linux 系統安裝 Node-RED](/ethanblog.github.io/2023/01/03/在-linux-系統安裝-node-red/)
+[在 Linux 系統安裝 Node-RED](../../../../2023/01/03/在-linux-系統安裝-node-red/)

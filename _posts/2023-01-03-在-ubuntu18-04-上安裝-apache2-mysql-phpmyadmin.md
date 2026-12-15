@@ -56,7 +56,7 @@ sudo ufw status
 
 如下圖所示，當啟用成功後，狀態會顯示啟用`(Active)`。
 
-![](/ethanblog.github.io/images/posts/31a39b69/01.png)
+![](../../../../images/posts/31a39b69/01.png)
 
 ### 🔹測試Apache 2
 
@@ -74,11 +74,11 @@ sudo service apache2 status
 
 如果安裝正確且正常啟動的話，`Apache 2`的狀態會顯示`Active(running)`：
 
-![check](/ethanblog.github.io/images/posts/31a39b69/02.png)
+![check](../../../../images/posts/31a39b69/02.png)
 
 接著，打開瀏覽器在網址輸入`127.0.0.1`或是`http://localhost`，這時網址應該會直接導向`Apache 2`的預設網頁，表示已經成功開啟服務。
 
-![](/ethanblog.github.io/images/posts/31a39b69/03.png)
+![](../../../../images/posts/31a39b69/03.png)
 
 ## 🔸安裝MySQL
 
@@ -96,7 +96,7 @@ sudo service mysql status
 
 如果正在運行，可以看到如下的綠色`Active(running)`狀態。
 
-![check](/ethanblog.github.io/images/posts/31a39b69/04.png)
+![check](../../../../images/posts/31a39b69/04.png)
 
 ### 🔹創建MySQL帳號密碼
 
@@ -108,7 +108,7 @@ sudo mysql -u root
 
 登入後會進入`MySQL`的命令列：
 
-![mysql](/ethanblog.github.io/images/posts/31a39b69/05.png)
+![mysql](../../../../images/posts/31a39b69/05.png)
 
 複製以下代碼，設定`root`密碼：
 
@@ -254,21 +254,21 @@ sudo apt update && sudo apt install phpmyadmin
 
 安裝`phpMyAdmin`時，會出現以下選項，因為先前安裝的是`Apache 2`，因此選擇`Apache 2`按空白鍵後，左邊會出現星號`[*]`，再按TAB光標移到確認後按`ENTER`進入下一步驟：
 
-![](/ethanblog.github.io/images/posts/31a39b69/06.png)
+![](../../../../images/posts/31a39b69/06.png)
 
 選擇 `「是」`並按 `ENTER` 以安裝和配置資料庫。
 
-![](/ethanblog.github.io/images/posts/31a39b69/07.png)
+![](../../../../images/posts/31a39b69/07.png)
 
 `MySQL application password` 僅在 `phpMyAdmin` 內部用於與 `MySQL` 通信使用。可以將此留空，系統會自動生成密碼。只需按 `ENTER` 繼續：
 
-![](/ethanblog.github.io/images/posts/31a39b69/08.png)
+![](../../../../images/posts/31a39b69/08.png)
 
 ### 🔹測試phpMyAdmin
 
 完成上述安裝後，系統就會自動架設`phpMyAdmin`的網站在伺服器上，只需要透過瀏覽器輸入伺服器域名`http://localhost/phpmyadmin`或公用IP地址`http://公用IP/phpmiadmin`。進入網頁後，需要輸入先前`MySQL`設定的`root`帳號密碼，進行登入。
 
-![](/ethanblog.github.io/images/posts/31a39b69/09.png)
+![](../../../../images/posts/31a39b69/09.png)
 
 ### 🔹建立MySQL使用者
 

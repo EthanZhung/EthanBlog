@@ -20,19 +20,19 @@ Tailscale客戶端為開源軟體，由MIT授權釋出。伺服器端則是閉�
 
 前往[`登入頁面`](https://login.tailscale.com/start)，進行帳號註冊，可選擇Apple、Google、Microsoft、GitHub、Okta、OneLogin 或其他[`受](https://tailscale.com/kb/1013/sso-providers)[支援的 SSO 身分提供者](https://tailscale.com/kb/1013/sso-providers/)`帳戶才能開始。
 
-![](/ethanblog.github.io/images/posts/cd373088/01.png)
+![](../../../../images/posts/cd373088/01.png)
 
 ### 2.新增裝置到tailscale區域網路
 
 透過[`下載tailscale`](https://tailscale.com/download/)，不同的裝置可以輕鬆連接到同一個區域網路，因此每個裝置都需要安裝 Tailscale。Tailscale 可與多種作業系統協同運作，包括 Linux、Windows、macOS、Raspberry Pi、Android、以及 Synology。請下載 Tailscale 並登入您的裝置。
 
-![](/ethanblog.github.io/images/posts/cd373088/02.png)
+![](../../../../images/posts/cd373088/02.png)
 
 ### 3.Machines管理介面
 
 將裝置新增至tailscale網路後，登入tailscale帳號，即可進入`machines`的管理介面，該介面可以檢視所有已連接至tailscale的裝置，並為每台裝置指定一個獨立的 Tailscale IP 地址。
 
-![](/ethanblog.github.io/images/posts/cd373088/03.png)
+![](../../../../images/posts/cd373088/03.png)
 
 ## 參考資料
 

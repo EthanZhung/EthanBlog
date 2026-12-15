@@ -21,7 +21,7 @@ Node Version Manager為Node.js的開發工具，其最大的用途在於可以�
 根據nvm在Github的[說明文件](https://github.com/nvm-sh/nvm)提到，安裝或使用nvm可以選擇兩種方式進行，一種是手動下載[install script](https://github.com/nvm-sh/nvm/blob/v0.39.3/install.sh)，另外一種方式則是透過cURL或是Wget網路傳輸直接安裝檔案。筆者使用的是第二種方法：
 
 ```bash
-curl -o- [https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh](https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh) | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 ```
 
 或
@@ -85,7 +85,7 @@ npm install -g --unsafe-perm node-red
 
 安裝完成後，在終端機輸入`node-red`啟動Node-RED：
 
-![node-red](/ethanblog.github.io/images/posts/307f67bf/01.png)
+![node-red](../../../../images/posts/307f67bf/01.png)
 
 開啟node-red之後，前往瀏覽器，輸入：
 
@@ -145,6 +145,6 @@ pm2 save
 
 ## 🔸延伸閱讀：
 
-[在 Window 10 上使用 SSH 遠端控制 Ubuntu 18.04](/ethanblog.github.io/2023/01/03/在-window-10-上使用-ssh-遠端控制-ubuntu-18-04/)
+[在 Window 10 上使用 SSH 遠端控制 Ubuntu 18.04](../../../../2023/01/03/在-window-10-上使用-ssh-遠端控制-ubuntu-18-04/)
 
-[在 Window10 上使用 RealVNC 遠端控制 Ubuntu18.04](/ethanblog.github.io/2023/01/03/在-window10-上使用-realvnc-遠端控制-ubuntu18-04/)
+[在 Window10 上使用 RealVNC 遠端控制 Ubuntu18.04](../../../../2023/01/03/在-window10-上使用-realvnc-遠端控制-ubuntu18-04/)

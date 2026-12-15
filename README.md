@@ -1,6 +1,6 @@
 # Ethan 的部落格
 
-網址：<https://ethanzhung.github.io/ethanblog.github.io/>
+網址：<https://ethanzhung.github.io/EthanBlog/>
 
 使用 GitHub Pages 內建的 Jekyll 自動建置，不需要在本機編譯。
 

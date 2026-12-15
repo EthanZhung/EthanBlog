@@ -20,7 +20,7 @@ RealVNC 是一家為企業市場銷售 VNC 許可證的商業公司。該公司�
 
 - 首先前往RealVNC的[`下載頁面`](https://www.realvnc.com/en/connect/download/combined/)選擇`Linux`平台，下拉選單選擇`Generic script x64`，按下`Download`。
     
-    ![](/ethanblog.github.io/images/posts/cbfdf9c6/01.png)
+    ![](../../../../images/posts/cbfdf9c6/01.png)
     
 - 下載完成後，會在下載的目錄找到`VNC-Connect-Installer-1.2.0-Linux-x64.tar.gz`輸入以下指令進行解壓縮：
 
@@ -36,11 +36,11 @@ tar xvf VNC-Connect-Installer-1.2.0-Linux-x64.tar.gz
 
 - 安裝過程中，系統會跳出兩個選項，如果是客戶端請選擇`install VNC Viewer`，如果是架設伺服器則選擇`install VNC Server`，這裡選擇第二個：
     
-    ![選取](/ethanblog.github.io/images/posts/cbfdf9c6/02.png)
+    ![選取](../../../../images/posts/cbfdf9c6/02.png)
     
 - 安裝完成後，需要登入驗證才可以使用，輸入指令`vnclicensewiz`進入設定頁面，可以選擇使用許可證或登入帳號密碼：
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/03.png)
+![](../../../../images/posts/cbfdf9c6/03.png)
 
 為了讓系統開機時，能夠自動啟動，輸入以下指令：
 
@@ -60,17 +60,17 @@ sudo systemctl start vncserver-x11-serviced.service
 
 完成VNC Server的設定之後，前往[`下載頁面`](https://www.realvnc.com/en/connect/download/viewer/windows/)選擇`Windows`平台，下拉選單選擇`EXE x86/x64`，下載`VNC Viewer`。
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/04.png)
+![](../../../../images/posts/cbfdf9c6/04.png)
 
 完成安裝後，打開應用程式，進入GUI介面，登入完帳號密碼後，介面會顯示已經登入的裝置，這裡選擇Ubuntu18進行遠端操控。
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/05.png)
+![](../../../../images/posts/cbfdf9c6/05.png)
 
 選擇要登入的裝置後，需要輸入先前設定好的密碼，登入後會進入另外一個畫面，從畫面中可以看到，已經成功顯示Ubuntu系統。
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/06.png)
+![](../../../../images/posts/cbfdf9c6/06.png)
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/07.png)
+![](../../../../images/posts/cbfdf9c6/07.png)
 
 ## 🔸遠端操控問題
 
@@ -127,7 +127,7 @@ EndSection
 
 `Ctrl + x`退出保存後，螢幕分辨率為1920x1080，接著輸入`sudo reboot`重新開機。開機後，就會看到螢幕已經成功顯示。
 
-![](/ethanblog.github.io/images/posts/cbfdf9c6/08.png)
+![](../../../../images/posts/cbfdf9c6/08.png)
 
 ## 🔸補充說明
 
@@ -147,6 +147,6 @@ sudo apt-get purge realvnc-vnc-server realvnc-vnc-viewer
 
 ## 🔸延伸閱讀：
 
-[在 Window 10 上使用 SSH 遠端控制 Ubuntu 18.04](/ethanblog.github.io/2023/01/03/在-window-10-上使用-ssh-遠端控制-ubuntu-18-04/)
+[在 Window 10 上使用 SSH 遠端控制 Ubuntu 18.04](../../../../2023/01/03/在-window-10-上使用-ssh-遠端控制-ubuntu-18-04/)
 
-[在 Linux 系統安裝 Node-RED](/ethanblog.github.io/2023/01/03/在-linux-系統安裝-node-red/)
+[在 Linux 系統安裝 Node-RED](../../../../2023/01/03/在-linux-系統安裝-node-red/)

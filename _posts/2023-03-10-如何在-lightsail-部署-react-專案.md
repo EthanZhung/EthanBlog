@@ -30,7 +30,7 @@ sudo service apache2 status
 
 如果安裝正確且正常啟動的話，`Apache 2`的狀態會顯示`Active(running)`：
 
-![check](/ethanblog.github.io/images/posts/6dd60233/01.png)
+![check](../../../../images/posts/6dd60233/01.png)
 
 接著，打開瀏覽器在網址輸入`127.0.0.1`或是`http://localhost`，這時網址應該會直接導向`Apache 2`的預設網頁，表示已經成功開啟服務。[`參考文章：在Ubuntu18 開啟Apache2服務`](https://ui-code.com/archives/179)。
 

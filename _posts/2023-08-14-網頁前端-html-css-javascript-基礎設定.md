@@ -23,7 +23,7 @@ notion_id: 37588acb8a034446817494812d9bc4dc
 - <footer>：頁面底部的尾部區域。
 - <figure/figcaption>：放置與某些句子相關的圖片，並給予編號與標題。
     
-    ![img_sem_elements](/ethanblog.github.io/images/posts/37588acb/01.gif)
+    ![img_sem_elements](../../../../images/posts/37588acb/01.gif)
     
 
 ## CSS

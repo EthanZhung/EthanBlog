@@ -8,7 +8,7 @@ notion_id: a1b1759055f24260a1568d28b2709c1a
 ### 使用wget或curl下載源碼，下載前請先安裝wget或curl，不知道版本可查看[源碼列表](https://go.dev/dl/)：
 
 ```bash
-sudo wget [https://golang.org/dl/go1.15.5.linux-amd64.tar.gz](https://golang.org/dl/go1.15.5.linux-amd64.tar.gz)
+sudo wget https://golang.org/dl/go1.15.5.linux-amd64.tar.gz
 ```
 
 ### 解壓縮檔案，並將go移動至`/usr/local`：

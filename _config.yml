@@ -6,7 +6,7 @@ lang: zh-TW
 timezone: Asia/Taipei
 
 url: "https://ethanzhung.github.io"
-baseurl: "/ethanblog.github.io"
+baseurl: "/EthanBlog"
 
 github_username: EthanZhung
 
@@ -32,3 +32,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+feed:
+  excerpt_only: true

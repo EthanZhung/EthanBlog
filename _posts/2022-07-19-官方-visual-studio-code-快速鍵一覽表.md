@@ -12,7 +12,7 @@ Visual Studio Code 真的是很優秀，官方提供了值得收藏的 Visual St
 
 另外官方也有提供方常方便的快速鍵編輯介面，可以使用快速鍵 `Ctrl` + `K` `Ctrl` + `S` 開啟編輯介面，然後點選左側的筆做修改。更多資訊請參考[此官方連結](https://code.visualstudio.com/docs/getstarted/keybindings)。
 
-![](/ethanblog.github.io/images/posts/57b64e06/01.png)
+![](../../../../images/posts/57b64e06/01.png)
 
 ### 好用的重構快速鍵
 
@@ -23,7 +23,7 @@ John Papa 寫了一篇超值得記憶的重構快速鍵文章，但是是以 Mac
 - `F12` 移至定義 * 當想要查看該變數或方法的完整定義程式碼時，可以使用此快速鍵，移至該定義的檔案
 - `Alt` + `F12` 查看定義 * 和移至定義很像，但不會移到該檔案，會在同一個視窗中開啟快速瀏覽視窗，如下圖
 
-![](/ethanblog.github.io/images/posts/57b64e06/02.png)
+![](../../../../images/posts/57b64e06/02.png)
 
 - `Shift` + `F12` 尋找所有參考
     - 當想要查看所有參考到此方法或變數的位置時，可用此快速鍵開啟快速瀏覽視窗，從中找到所有參考的位置
@@ -57,12 +57,12 @@ John Papa 寫了一篇超值得記憶的重構快速鍵文章，但是是以 Mac
 
 Visual Studio Code shortcuts for MacOS
 
-![](/ethanblog.github.io/images/posts/57b64e06/03.png)
+![](../../../../images/posts/57b64e06/03.png)
 
 Visual Studio Code shortcuts for Linux
 
-![](/ethanblog.github.io/images/posts/57b64e06/04.png)
+![](../../../../images/posts/57b64e06/04.png)
 
-![](/ethanblog.github.io/images/posts/57b64e06/05.png)
+![](../../../../images/posts/57b64e06/05.png)
 
 參考資料：
