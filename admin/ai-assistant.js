@@ -2,8 +2,10 @@
  * 後台 AI 助手（Sveltia CMS 擴充）
  *
  * - ai_description 欄位：摘要文字框＋「AI 產生摘要」按鈕，結果直接填入。
- * - ai_assistant 欄位：校稿、潤飾、建議標籤。按「套用」的項目會先記在這個欄位，
- *   按下儲存時由 preSave 掛勾套用到內文與標籤，並把這個欄位本身移除，不會寫進文章。
+ * - ai_assistant 欄位：校稿、潤飾、建議標籤。
+ *   內文建議按「套用」會直接改進編輯器（透過內文編輯器的 Lexical 實例）；
+ *   直接改不了的（例如原文跨越粗體等格式）以及標籤，會先記在這個欄位，
+ *   按下儲存時由 preSave 掛勾寫入，並把這個欄位本身移除，不會寫進文章。
  *
  * Gemini API key 只存在這台瀏覽器的 localStorage，不會上傳到倉庫。
  */
@@ -99,6 +101,37 @@
       title: data?.get('title') || '',
       body: data?.get('body') || '',
     };
+  }
+
+  // ---------- 直接修改內文編輯器 ----------
+
+  function bodyEditor() {
+    const el =
+      document.querySelector('section[role="group"][data-key-path="body"] [contenteditable="true"]') ||
+      document.querySelector('section[data-key-path="body"] [contenteditable="true"]');
+    return el && el.__lexicalEditor;
+  }
+
+  // 在編輯器的文字節點中把第一個 from 換成 to；成功回傳 true。原文跨越格式（粗體、連結等）時找不到，回傳 false。
+  function replaceInEditor(from, to) {
+    const editor = bodyEditor();
+    if (!editor || !from) return false;
+    const json = editor.getEditorState().toJSON();
+    let done = false;
+    (function walk(node) {
+      if (done || !node || node.type === 'code') return;
+      if (node.type === 'text' && typeof node.text === 'string') {
+        const i = node.text.indexOf(from);
+        if (i >= 0) {
+          node.text = node.text.slice(0, i) + to + node.text.slice(i + from.length);
+          done = true;
+          return;
+        }
+      }
+      (node.children || []).forEach(walk);
+    })(json.root);
+    if (done) editor.setEditorState(editor.parseEditorState(json));
+    return done;
   }
 
   // ---------- 待套用的修改（存在 ai_assistant 欄位，儲存時套用）----------
@@ -198,16 +231,18 @@
     );
   }
 
-  function EditItem({ item, body, applied, onToggle }) {
+  // state：'' 未套用、'done' 已直接改進內文、'pending' 儲存時才套用
+  function EditItem({ item, body, state, onApply, onUndo }) {
     const found = body.includes(item.original);
+    let action;
+    if (state === 'done') action = h('button', { type: 'button', style: S.primary, onClick: onUndo }, '✓ 已套用，點此復原');
+    else if (state === 'pending') action = h('button', { type: 'button', style: S.primary, onClick: onUndo }, '✓ 儲存時套用，點此取消');
+    else if (found) action = h('button', { type: 'button', style: S.btn, onClick: onApply }, '套用');
+    else action = h('span', { style: S.note }, '內文中找不到這段原文（可能已修改過），無法自動套用');
     return h('div', { style: S.item },
       h('div', null, h('span', { style: S.del }, item.original), ' → ', h('span', { style: S.ins }, item.suggestion)),
       h('div', { style: S.note }, item.reason),
-      h('div', null,
-        found || applied
-          ? h('button', { type: 'button', style: applied ? S.primary : S.btn, onClick: onToggle }, applied ? '✓ 已加入，點此取消' : '套用')
-          : h('span', { style: S.note }, '內文中找不到這段原文，無法自動套用'),
-      ),
+      h('div', null, action),
     );
   }
 
@@ -220,6 +255,7 @@
     const [result, setResult] = useState(null); // { task, items }
     const [tagResult, setTagResult] = useState(null); // { tags, reason }
     const [tagChoice, setTagChoice] = useState([]);
+    const [done, setDone] = useState([]); // 已直接改進內文的建議（original 字串）
     const pending = parsePending(value);
     const { body } = articleText(entry);
 
@@ -236,6 +272,7 @@
       setError('');
       try {
         const r = await callGemini(TASKS[task].system, `標題：${title}\n\n<article>\n${body}\n</article>`, EDIT_SCHEMA);
+        setDone([]);
         setResult({ task, items: (r.items || []).filter((i) => i.original && i.original !== i.suggestion) });
       } catch (e) {
         setError(e.message);
@@ -272,12 +309,32 @@
       }
     }
 
-    function toggleEdit(item) {
-      const exists = pending.edits.some((e) => e.from === item.original);
-      const edits = exists
-        ? pending.edits.filter((e) => e.from !== item.original)
-        : [...pending.edits, { from: item.original, to: item.suggestion }];
-      setPending({ ...pending, edits });
+    function itemState(item) {
+      if (done.includes(item.original)) return 'done';
+      if (pending.edits.some((e) => e.from === item.original)) return 'pending';
+      return '';
+    }
+
+    // 先試著直接改編輯器；改不了就排到儲存時套用
+    function applyItems(items) {
+      const newDone = [];
+      const newPending = [];
+      items.forEach((item) => {
+        if (itemState(item)) return;
+        if (replaceInEditor(item.original, item.suggestion)) newDone.push(item.original);
+        else newPending.push({ from: item.original, to: item.suggestion });
+      });
+      if (newDone.length) setDone((d) => [...d, ...newDone]);
+      if (newPending.length) setPending({ ...pending, edits: [...pending.edits, ...newPending] });
+    }
+
+    function undoItem(item) {
+      if (done.includes(item.original)) {
+        if (replaceInEditor(item.suggestion, item.original)) setDone((d) => d.filter((x) => x !== item.original));
+        else setError('找不到已套用的文字（可能又修改過了），請直接在內文中手動復原');
+      } else {
+        setPending({ ...pending, edits: pending.edits.filter((e) => e.from !== item.original) });
+      }
     }
 
     if (!hasKey) {
@@ -306,9 +363,9 @@
       error && h('div', { style: S.error }, error),
 
       (pending.edits.length > 0 || pending.tags.length > 0) && h('div', { style: S.pending },
-        `待套用：內文 ${pending.edits.length} 處`,
-        pending.tags.length ? `、標籤 ${pending.tags.join('、')}` : '',
-        '。按下「儲存」時才會套用，存完後重新開啟文章即可看到結果。 ',
+        '儲存時才會套用：',
+        [pending.edits.length && `內文 ${pending.edits.length} 處（原文跨越粗體、連結等格式，無法直接修改）`, pending.tags.length && `標籤 ${pending.tags.join('、')}`].filter(Boolean).join('、'),
+        '。按下「儲存」後寫入，存完重新開啟文章即可看到。 ',
         h('button', { type: 'button', style: S.btn, onClick: () => setPending({ edits: [], tags: [] }) }, '全部取消'),
       ),
 
@@ -318,13 +375,7 @@
           result.items.length > 1 && h('button', {
             type: 'button',
             style: S.btn,
-            onClick: () => {
-              const edits = [...pending.edits];
-              result.items.forEach((i) => {
-                if (body.includes(i.original) && !edits.some((e) => e.from === i.original)) edits.push({ from: i.original, to: i.suggestion });
-              });
-              setPending({ ...pending, edits });
-            },
+            onClick: () => applyItems(result.items.filter((i) => body.includes(i.original))),
           }, '全部套用'),
           h('button', { type: 'button', style: S.btn, onClick: () => setResult(null) }, '關閉'),
         ),
@@ -332,8 +383,9 @@
           key: i,
           item,
           body,
-          applied: pending.edits.some((e) => e.from === item.original),
-          onToggle: () => toggleEdit(item),
+          state: itemState(item),
+          onApply: () => applyItems([item]),
+          onUndo: () => undoItem(item),
         })),
       ),
 
@@ -364,7 +416,7 @@
         ),
       ),
 
-      h('div', { style: S.note }, `模型：${model}。AI 建議僅供參考；按「套用」的修改會在儲存時寫入內文與標籤，標籤只會新增、不會移除原本的。`),
+      h('div', { style: S.note }, `模型：${model}。AI 建議僅供參考；內文的「套用」會直接修改編輯器內容，記得按「儲存」。標籤在儲存時加入，只會新增、不會移除原本的。`),
     );
   }
 

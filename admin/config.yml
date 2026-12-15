@@ -60,7 +60,7 @@ collections:
         name: ai_assistant
         widget: ai_assistant
         required: false
-        hint: "校稿、潤飾、建議標籤。按「套用」的修改會在儲存時寫入內文與標籤；這個欄位本身不會存進文章"
+        hint: "校稿、潤飾、建議標籤。內文建議按「套用」會直接改進上方內文；標籤在儲存時加入。這個欄位本身不會存進文章"
 
   - name: pages
     label: 頁面
