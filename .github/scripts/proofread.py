@@ -9,7 +9,7 @@ import sys
 from google import genai
 from google.genai import errors, types
 
-MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-4-hydrogen"
 
 SYSTEM_PROMPT = """你是繁體中文（台灣用語）的部落格校稿編輯。作者會給你一篇 Markdown 文章，請找出需要修正的地方：
 

@@ -1,4 +1,7 @@
-# 後台送出草稿（建立 PR）或更新草稿時，自動請 AI 校稿，結果貼在 PR 留言
+# AI 校稿
+# - 自動：後台送出或更新草稿（PR）時，用預設模型 gemini-4-hydrogen 校稿
+# - 手動：Actions → AI 校稿 → Run workflow，填草稿 PR 編號並選模型（例如 gemini-4-neon）重新校稿
+# 結果貼在該 PR 的留言（同一則留言會被更新）
 name: AI 校稿
 
 on:
@@ -7,13 +10,27 @@ on:
     paths:
       - "_posts/**.md"
       - "about.md"
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "草稿 PR 編號（Pull requests 頁面上 # 後面的數字）"
+        required: true
+        type: number
+      model:
+        description: "校稿模型"
+        required: true
+        type: choice
+        default: gemini-4-hydrogen
+        options:
+          - gemini-4-hydrogen
+          - gemini-4-neon
 
 permissions:
   contents: read
   pull-requests: write
 
 concurrency:
-  group: ai-proofread-${{ github.event.pull_request.number }}
+  group: ai-proofread-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
@@ -21,7 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      # 手動執行用選單選的模型；自動執行用 GEMINI_MODEL variable，沒設就用腳本預設 gemini-4-hydrogen
+      GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL }}
+      PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
     steps:
       - name: 檢查 API 金鑰
         id: key
@@ -33,19 +52,29 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: 取得草稿資訊
+        id: pr
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/$PR_NUMBER" \
+            --jq '"base=\(.base.sha)\nhead=\(.head.sha)"' >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v4
         if: steps.key.outputs.ok == 'true'
         with:
+          ref: ${{ steps.pr.outputs.head }}
           fetch-depth: 0
 
       - name: 找出變動的文章
         id: files
         if: steps.key.outputs.ok == 'true'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.pr.outputs.base }}
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
         run: |
-          git diff --name-only --diff-filter=AM "$BASE_SHA" "$HEAD_SHA" -- '_posts/*.md' about.md > changed.txt
+          git diff --name-only --diff-filter=AM "$BASE_SHA...$HEAD_SHA" -- '_posts/*.md' about.md > changed.txt
           cat changed.txt
           echo "count=$(wc -l < changed.txt)" >> "$GITHUB_OUTPUT"
 
@@ -68,7 +97,7 @@ jobs:
             const fs = require('fs');
             const body = fs.readFileSync('report.md', 'utf8');
             const { owner, repo } = context.repo;
-            const issue_number = context.payload.pull_request.number;
+            const issue_number = Number(process.env.PR_NUMBER);
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
             const old = comments.find(c => c.body && c.body.startsWith('<!-- ai-proofread -->'));
             if (old) {

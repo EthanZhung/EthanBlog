@@ -59,7 +59,11 @@ bundle install && bundle exec jekyll serve
 
 啟用方式：到 [Google AI Studio](https://aistudio.google.com/apikey) 建立 API key，然後在倉庫 Settings → Secrets and variables → Actions → Secrets 新增 secret，名稱 `GEMINI_API_KEY`。沒設定時會自動略過校稿，不影響發佈。
 
-預設模型是 `gemini-3.8-flash`。要換模型，在同一頁的 Variables 分頁新增 variable `GEMINI_MODEL`（例如填 Pro 等級的模型名稱）。免費額度用完或使用付費模型時，會依文章長度產生 API 費用。
+預設模型是 `gemini-4-hydrogen`。
+
+**改用其他模型重新校稿**（例如重要文章用 `gemini-4-neon`）：到倉庫的 Actions → 左側「AI 校稿」→ 右側 **Run workflow**，填入草稿 PR 編號、在下拉選單選模型後執行，原本的校稿留言會被更新。
+
+要永久更換自動校稿的模型，在 Settings → Secrets and variables → Actions → Variables 新增 `GEMINI_MODEL`。使用付費模型或超過免費額度時，會依文章長度產生 API 費用。
 
 ### 標籤
 
