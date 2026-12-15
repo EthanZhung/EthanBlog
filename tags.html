@@ -1,0 +1,17 @@
+---
+layout: page
+title: 標籤
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+<div class="tag-cloud">
+  {% for t in tags %}<a href="#{{ t[0] | slugify: 'raw' }}">#{{ t[0] }} <small>{{ t[1].size }}</small></a>{% endfor %}
+</div>
+{% for t in tags %}
+<h2 class="year" id="{{ t[0] | slugify: 'raw' }}">#{{ t[0] }}</h2>
+<ul class="timeline">
+  {% for post in t[1] %}
+  <li><time>{{ post.date | date: '%Y/%m/%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}

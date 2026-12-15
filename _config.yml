@@ -1,0 +1,34 @@
+# ── 網站基本設定 ──────────────────────────────
+title: Ethan 的部落格
+description: 記錄學習、思考與生活的地方
+author: Ethan
+lang: zh-TW
+timezone: Asia/Taipei
+
+url: "https://ethanzhung.github.io"
+baseurl: "/ethanblog.github.io"
+
+github_username: EthanZhung
+
+# ── 文章設定 ──────────────────────────────────
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

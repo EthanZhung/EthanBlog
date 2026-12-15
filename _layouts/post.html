@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign chars = content | strip_html | strip_newlines | size %}
+<article class="post">
+  <header class="post-header">
+    <div class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+      <span>·</span><span>約 {{ chars | divided_by: 400 | plus: 1 }} 分鐘閱讀</span>
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.tags.size > 0 %}
+    <div class="tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">#{{ t }}</a>{% endfor %}</div>
+    {% endif %}
+  </header>
+
+  <div class="prose">{{ content }}</div>
+
+  <nav class="post-nav">
+    {% if page.previous %}
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><small>← 上一篇</small><span>{{ page.previous.title }}</span></a>
+    {% else %}<span></span>{% endif %}
+    {% if page.next %}
+    <a class="next" href="{{ page.next.url | relative_url }}"><small>下一篇 →</small><span>{{ page.next.title }}</span></a>
+    {% endif %}
+  </nav>
+</article>

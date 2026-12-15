@@ -1,0 +1,14 @@
+---
+layout: page
+title: 文章彙整
+permalink: /archives/
+---
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in years %}
+<h2 class="year">{{ y.name }} <small>{{ y.items.size }} 篇</small></h2>
+<ul class="timeline">
+  {% for post in y.items %}
+  <li><time>{{ post.date | date: '%m/%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}
