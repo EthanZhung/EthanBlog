@@ -151,3 +151,6 @@ img { max-width: 100%; height: auto; }
 [data-theme="dark"] .highlight .m, [data-theme="dark"] .highlight .mi, [data-theme="dark"] .highlight .mf, [data-theme="dark"] .highlight .kc, [data-theme="dark"] .highlight .no { color: #f2a65a; }
 [data-theme="dark"] .highlight .nf, [data-theme="dark"] .highlight .fm, [data-theme="dark"] .highlight .nc, [data-theme="dark"] .highlight .na, [data-theme="dark"] .highlight .gh, [data-theme="dark"] .highlight .gu { color: #7ab4f0; }
 [data-theme="dark"] .highlight .nb, [data-theme="dark"] .highlight .bp, [data-theme="dark"] .highlight .nv { color: #c3a6f0; }
+.more { text-align: center; margin-top: 32px; }
+.more a { display: inline-block; padding: 10px 22px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); }
+.more a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }

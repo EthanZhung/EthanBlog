@@ -10,7 +10,10 @@ layout: default
 </section>
 
 <section class="post-list">
-  {% for post in site.posts %}
+  {% for post in site.posts limit: 12 %}
     {% include post-card.html post=post %}
   {% endfor %}
 </section>
+{% if site.posts.size > 12 %}
+<p class="more"><a href="{{ '/archives/' | relative_url }}">查看全部 {{ site.posts.size }} 篇文章 →</a></p>
+{% endif %}
