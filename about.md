@@ -6,7 +6,7 @@ permalink: /about/
 
 <img src="{{ '/images/avatar.png' | relative_url }}" alt="Ethan" width="160" style="border-radius:50%;margin:0 auto 1.5em;display:block;box-shadow:none">
 
-👋 你好，我是 **Ethan**，一位喜歡探索新技術，也重視實際應用的專案工程師。
+👋 你好，我是 **Ethan**，目前任職於台灣百大企業，平常喜歡追求新科技與實際應用的工程師。
 
 我具備網頁程式開發背景，目前主要投入專案執行、AI 工具應用與工作流程改善。我喜歡研究如何透過 AI 與自動化工具，把複雜的資訊整理得更清楚，將重複又耗時的工作變得更簡單，並進一步轉換成實際可執行的解決方案。
 
