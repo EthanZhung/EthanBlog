@@ -54,8 +54,13 @@ collections:
         multiple: true
         required: false
         hint: "從清單挑選，可多選；要新增標籤請到左側「設定 → 標籤管理」"
-      - { label: 摘要, name: description, widget: string, required: false, hint: "顯示在首頁卡片，留空會自動擷取第一段" }
+      - { label: 摘要, name: description, widget: ai_description, required: false, hint: "顯示在首頁卡片，留空會自動擷取第一段；可按「AI 產生摘要」" }
       - { label: 內文, name: body, widget: markdown }
+      - label: AI 助手
+        name: ai_assistant
+        widget: ai_assistant
+        required: false
+        hint: "校稿、潤飾、建議標籤。按「套用」的修改會在儲存時寫入內文與標籤；這個欄位本身不會存進文章"
 
   - name: pages
     label: 頁面

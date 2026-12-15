@@ -65,6 +65,19 @@ bundle install && bundle exec jekyll serve
 
 要永久更換自動校稿的模型，在 Settings → Secrets and variables → Actions → Variables 新增 `GEMINI_MODEL`。使用付費模型或超過免費額度時，會依文章長度產生 API 費用。
 
+### 後台 AI 助手
+
+編輯文章時可以直接用 Gemini 輔助（程式在 `admin/ai-assistant.js`）：
+
+- **摘要**：摘要欄旁的「✨ AI 產生摘要」，結果直接填入，可再修改。
+- **校稿／潤飾**：在文章下方「AI 助手」區塊按「🔍 校稿」或「✍️ 潤飾」，每個建議可按「套用」或「全部套用」。
+- **建議標籤**：按「🏷️ 建議標籤」，從現有標籤清單挑選，勾選後套用。標籤只會新增、不會移除。
+- 可切換 `gemini-4-hydrogen`／`gemini-4-neon`。
+
+按「套用」的內文與標籤修改會在**按下儲存時**才寫入（內文編輯器不開放外部修改），儲存後右下角會顯示套用結果，重新開啟文章即可看到。若套用後又改動了那段原文，該項會被略過並提示。
+
+第一次使用時要在「AI 助手」區塊貼上 Gemini API key，key 只存在這台瀏覽器（localStorage），不會上傳；換電腦或瀏覽器要重新貼。GitHub 上的 `GEMINI_API_KEY` secret 只給自動校稿用，後台讀不到。
+
 ### 標籤
 
 文章的標籤從清單下拉挑選（可多選）。清單存在 `_data/tags.yml`，要新增標籤請到後台左側「設定 → 標籤管理」加入，儲存後回到文章就能選。

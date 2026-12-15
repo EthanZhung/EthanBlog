@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-TW">
 <head>
@@ -9,5 +12,7 @@
 <body>
   <!-- Sveltia CMS：登入與寫入權限由 GitHub 控管，只有對本倉庫有寫入權限的帳號可以儲存 -->
   <script src="https://unpkg.com/@sveltia/cms@5.8.0/dist/sveltia-cms.js"></script>
+  <!-- AI 助手：摘要產生、校稿、潤飾、建議標籤（使用 Gemini API） -->
+  <script src="ai-assistant.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
