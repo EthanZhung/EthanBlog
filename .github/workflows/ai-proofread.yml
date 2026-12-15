@@ -20,13 +20,14 @@ jobs:
   proofread:
     runs-on: ubuntu-latest
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
     steps:
       - name: 檢查 API 金鑰
         id: key
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::尚未設定 ANTHROPIC_API_KEY，略過 AI 校稿"
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::尚未設定 GEMINI_API_KEY，略過 AI 校稿"
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
@@ -56,7 +57,7 @@ jobs:
       - name: AI 校稿
         if: steps.key.outputs.ok == 'true' && steps.files.outputs.count != '0'
         run: |
-          pip install --quiet anthropic
+          pip install --quiet google-genai
           xargs -d '\n' -a changed.txt python .github/scripts/proofread.py > report.md
 
       - name: 貼上校稿結果

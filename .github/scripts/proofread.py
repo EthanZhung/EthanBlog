@@ -1,13 +1,15 @@
-"""AI 校稿：讀取 PR 中有變動的文章，請 Claude 找出錯字、語病與標點問題，輸出 Markdown 報告。
+"""AI 校稿：讀取 PR 中有變動的文章，請 Gemini 找出錯字、語病與標點問題，輸出 Markdown 報告。
 
 用法：python proofread.py 檔案1.md 檔案2.md ... > report.md
-需要環境變數 ANTHROPIC_API_KEY。
+需要環境變數 GEMINI_API_KEY；可用 GEMINI_MODEL 指定模型。
 """
+import os
 import sys
 
-import anthropic
+from google import genai
+from google.genai import errors, types
 
-MODEL = "claude-opus-5-5"
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
 
 SYSTEM_PROMPT = """你是繁體中文（台灣用語）的部落格校稿編輯。作者會給你一篇 Markdown 文章，請找出需要修正的地方：
 
@@ -35,46 +37,47 @@ SYSTEM_PROMPT = """你是繁體中文（台灣用語）的部落格校稿編輯�
 表格內不可換行，原文或建議中的 | 請改寫為全形 ｜。表格後可以用一兩句話給整體建議（選填）。"""
 
 
-def proofread(client: anthropic.Anthropic, path: str) -> str:
+def proofread(client: genai.Client, path: str) -> str:
     with open(path, encoding="utf-8") as f:
         article = f.read()
 
-    with client.beta.messages.stream(
+    response = client.models.generate_content(
         model=MODEL,
-        max_tokens=64000,
-        output_config={"effort": "medium"},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        system=SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": f"檔名：{path}\n\n<article>\n{article}\n</article>"}],
-    ) as stream:
-        message = stream.get_final_message()
+        contents=f"檔名：{path}\n\n<article>\n{article}\n</article>",
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_PROMPT,
+            max_output_tokens=32000,
+        ),
+    )
 
-    if message.stop_reason == "refusal":
-        return "⚠️ AI 無法校對這篇文章（模型拒絕處理）。"
+    if response.prompt_feedback and response.prompt_feedback.block_reason:
+        return f"⚠️ AI 無法校對這篇文章（被安全機制擋下：{response.prompt_feedback.block_reason}）。"
 
-    text = "".join(block.text for block in message.content if block.type == "text").strip()
-    if message.stop_reason == "max_tokens":
+    finish = response.candidates[0].finish_reason if response.candidates else None
+    text = (response.text or "").strip()
+    if finish == types.FinishReason.MAX_TOKENS:
         text += "\n\n⚠️ 回覆過長被截斷，以上為部分結果。"
+    elif finish == types.FinishReason.SAFETY:
+        text += "\n\n⚠️ 回覆被安全機制中斷，結果可能不完整。"
     return text or "⚠️ AI 沒有回傳內容。"
 
 
 def main() -> None:
     paths = sys.argv[1:]
-    client = anthropic.Anthropic()
+    client = genai.Client()  # 讀取 GEMINI_API_KEY
 
     sections = ["<!-- ai-proofread -->", "## 🤖 AI 校稿結果", ""]
     for path in paths:
         sections.append(f"### `{path}`\n")
         try:
             sections.append(proofread(client, path))
-        except anthropic.APIStatusError as e:
-            sections.append(f"⚠️ 校稿失敗：API 錯誤 {e.status_code}（{e.message}）")
-        except anthropic.APIConnectionError:
-            sections.append("⚠️ 校稿失敗：無法連線到 Anthropic API。")
+        except errors.APIError as e:
+            sections.append(f"⚠️ 校稿失敗：API 錯誤 {e.code}（{e.message}）")
+        except Exception as e:  # 連線錯誤等其他問題，不讓單篇失敗中斷整份報告
+            sections.append(f"⚠️ 校稿失敗：{type(e).__name__}（{e}）")
         sections.append("")
 
-    sections.append("---\n_以上為 AI 建議，僅供參考；要採用請回到後台修改文章。推送新的修改後會重新校稿。_")
+    sections.append(f"---\n_以上為 AI（{MODEL}）建議，僅供參考；要採用請回到後台修改文章。推送新的修改後會重新校稿。_")
     print("\n".join(sections))
 
 

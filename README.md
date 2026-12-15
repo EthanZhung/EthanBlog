@@ -55,9 +55,11 @@ bundle install && bundle exec jekyll serve
 
 ### AI 校稿
 
-草稿建立或更新時，GitHub Action（`.github/workflows/ai-proofread.yml`）會自動用 Claude 校對有變動的文章，找出錯字、語病、標點與用詞不一致，結果貼在該草稿 PR 的留言（到 GitHub 倉庫的 Pull requests 頁面查看）。AI 只給建議，不會修改文章。
+草稿建立或更新時，GitHub Action（`.github/workflows/ai-proofread.yml`）會自動用 Google Gemini 校對有變動的文章，找出錯字、語病、標點與用詞不一致，結果貼在該草稿 PR 的留言（到 GitHub 倉庫的 Pull requests 頁面查看）。AI 只給建議，不會修改文章。
 
-啟用方式：到 [Claude Console](https://platform.claude.com/) 建立 API key，然後在倉庫 Settings → Secrets and variables → Actions 新增 secret，名稱 `ANTHROPIC_API_KEY`。沒設定時會自動略過校稿，不影響發佈。每次校稿會依文章長度產生 API 費用。
+啟用方式：到 [Google AI Studio](https://aistudio.google.com/apikey) 建立 API key，然後在倉庫 Settings → Secrets and variables → Actions → Secrets 新增 secret，名稱 `GEMINI_API_KEY`。沒設定時會自動略過校稿，不影響發佈。
+
+預設模型是 `gemini-3.8-flash`。要換模型，在同一頁的 Variables 分頁新增 variable `GEMINI_MODEL`（例如填 Pro 等級的模型名稱）。免費額度用完或使用付費模型時，會依文章長度產生 API 費用。
 
 ### 標籤
 
