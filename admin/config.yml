@@ -1,0 +1,58 @@
+# 部落格後台設定（Sveltia CMS）
+# 權限：登入使用 GitHub，只有對 EthanZhung/EthanBlog 有寫入權限的帳號能儲存變更。
+backend:
+  name: github
+  repo: EthanZhung/EthanBlog
+  branch: main
+  commit_messages:
+    create: "新增文章：{{slug}}"
+    update: "更新文章：{{slug}}"
+    delete: "刪除文章：{{slug}}"
+    uploadMedia: "上傳圖片：{{path}}"
+    deleteMedia: "刪除圖片：{{path}}"
+
+site_url: https://ethanzhung.github.io/EthanBlog/
+display_url: https://ethanzhung.github.io/EthanBlog/
+
+# 上傳的圖片存到 images/uploads。public_folder 必須是絕對路徑；倉庫改名時要和 _config.yml 的 baseurl 一起改
+media_folder: images/uploads
+public_folder: /EthanBlog/images/uploads
+
+slug:
+  encoding: unicode
+  clean_accents: false
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: _posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}（{{date | date('YYYY-MM-DD')}}）"
+    sortable_fields: [date, title]
+    view_groups:
+      - label: 年份
+        field: date
+        pattern: \d{4}
+    fields:
+      - { label: 標題, name: title, widget: string }
+      - { label: 發佈時間, name: date, widget: datetime, format: "YYYY-MM-DD HH:mm:ss ZZ" }
+      - { label: 標籤, name: tags, widget: list, required: false, hint: "用逗號分隔，例如：前端, 學習" }
+      - { label: 摘要, name: description, widget: string, required: false, hint: "顯示在首頁卡片，留空會自動擷取第一段" }
+      - { label: Notion ID, name: notion_id, widget: string, required: false, hint: "從 Notion 匯入時的對照編號，新文章可留空" }
+      - { label: 內文, name: body, widget: markdown }
+
+  - name: pages
+    label: 頁面
+    files:
+      - name: about
+        label: 關於我
+        file: about.md
+        fields:
+          - { label: 版型, name: layout, widget: hidden, default: page }
+          - { label: 標題, name: title, widget: string }
+          - { label: 網址, name: permalink, widget: hidden, default: /about/ }
+          - { label: 內文, name: body, widget: markdown }

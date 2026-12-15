@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 :root {
   --bg: #fbfaf7; --surface: #ffffff; --text: #24262b; --muted: #6b6f76;
   --border: #e8e5de; --accent: #c2532d; --accent-soft: #f6e6dd;
@@ -205,3 +206,6 @@ img { max-width: 100%; height: auto; }
   .timeline li { flex-direction: column; gap: 0; }
   .more a { width: 100%; }
 }
+.edit-link { display: inline-block; margin-top: 10px; font-size: .88rem; padding: 4px 12px; border: 1px dashed var(--accent); border-radius: 8px; }
+.edit-link:hover { text-decoration: none; background: var(--accent-soft); }
+.nav a.edit-only { color: var(--accent); }

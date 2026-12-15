@@ -9,6 +9,7 @@ layout: default
       <span>·</span><span>約 {{ chars | divided_by: 400 | plus: 1 }} 分鐘閱讀</span>
     </div>
     <h1>{{ page.title }}</h1>
+    <a class="edit-link" hidden href="{{ '/admin/' | relative_url }}#/collections/posts/entries/{{ page.path | remove_first: '_posts/' | remove: '.md' }}">✎ 編輯這篇文章</a>
     {% if page.tags.size > 0 %}
     <div class="tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">#{{ t }}</a>{% endfor %}</div>
     {% endif %}

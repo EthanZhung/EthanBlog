@@ -72,3 +72,9 @@
   }, { rootMargin: '0px 0px -75% 0px' });
   hs.forEach(function (h) { io.observe(h); });
 })();
+
+// 已登入後台（Sveltia CMS）的人才顯示編輯入口；實際寫入權限由 GitHub 控管
+(function () {
+  try { if (!localStorage.getItem('sveltia-cms.user')) return; } catch (e) { return; }
+  document.querySelectorAll('.edit-link, .edit-only').forEach(function (el) { el.hidden = false; });
+})();
