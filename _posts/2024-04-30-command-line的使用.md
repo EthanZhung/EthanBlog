@@ -2,7 +2,6 @@
 title: "Command Line的使用"
 date: 2024-04-30 13:42:00 +0800
 tags: ["前端"]
-notion_id: b57b7f2e4ffa453081ed8ef6297fa8e8
 ---
 
 - [x]  使用ls(list)列出所有檔案與路徑

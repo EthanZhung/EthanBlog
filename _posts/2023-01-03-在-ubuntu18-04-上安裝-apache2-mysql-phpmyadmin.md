@@ -3,7 +3,6 @@ title: "在 Ubuntu18.04 上安裝 Apache2 + Mysql + phpMyAdmin"
 date: 2023-01-03 14:46:00 +0800
 tags: ["Linux/系統管理"]
 description: "Apache HTTP Server（簡稱Apache）是Apache軟體基金會的一個開放原始碼的網頁伺服器軟體，可以在大多數電腦作業系統中運行。由於其跨平台和安全性，被廣泛使用，是最流行的Web伺服器軟體之一。本文所使用的為Apache "
-notion_id: 31a39b692ab14e42b1fbf40da48a356e
 ---
 
 ## 🔸前言

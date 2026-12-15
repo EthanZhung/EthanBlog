@@ -3,7 +3,6 @@ title: "什麼是 TypeScript ? 與 JavaScript 差異 ?"
 date: 2024-02-29 16:29:00 +0800
 tags: ["前端"]
 description: "TypeScript是Microsoft開發的開源程式語言。TypeScript是JavaScript的一種超集，也就是說TypeScript包含了JavaScript的所有功能，並增加了一些額外的功能。"
-notion_id: 20a8c43fe03844049bb51957b1b344dc
 ---
 
 ### 什麼是TypeScript?

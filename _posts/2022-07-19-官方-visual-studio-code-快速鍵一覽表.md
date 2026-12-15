@@ -3,7 +3,6 @@ title: "官方 Visual Studio Code 快速鍵一覽表"
 date: 2022-07-19 15:46:00 +0800
 tags: ["其他"]
 description: "Visual Studio Code 真的是很優秀，官方提供了值得收藏的 Visual Studio Code 快速鍵一覽表，Windows、Mac、Linux 都有，快來收藏吧 :)"
-notion_id: 57b64e0631a84f1f90baa1351c900f7c
 ---
 
 Visual Studio Code 真的是很優秀，官方提供了值得收藏的 Visual Studio Code 快速鍵一覽表，Windows、Mac、Linux 都有，快來收藏吧 :)

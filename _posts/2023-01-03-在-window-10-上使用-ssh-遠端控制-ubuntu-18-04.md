@@ -3,7 +3,6 @@ title: "在 Window 10 上使用 SSH 遠端控制 Ubuntu 18.04"
 date: 2023-01-03 14:41:00 +0800
 tags: ["Linux/系統管理"]
 description: "本文主要說明如何在Ubuntu18.04架設ssh伺服器，並在Window10使用putty來遠端操控。"
-notion_id: 7ba53fd0655b47a7b7e77f7d750c26d5
 ---
 
 ## 🔸前言

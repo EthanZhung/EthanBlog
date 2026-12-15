@@ -3,7 +3,6 @@ title: "在 Linux 系統安裝 Node-RED"
 date: 2023-01-03 14:41:00 +0800
 tags: ["Linux/系統管理"]
 description: "Node Version Manager為Node.js的開發工具，其最大的用途在於可以輕鬆的切換不同版本的Node.js，當開發階段，需要統一版本時，就可以使用nvm進行管理，以防止版本不符之類的問題。"
-notion_id: 307f67bf370f44ec8374a7d9ebe3b522
 ---
 
 ## 🔸NVM套件：

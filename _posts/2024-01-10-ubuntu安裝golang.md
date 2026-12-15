@@ -2,7 +2,6 @@
 title: "Ubuntu安裝Golang"
 date: 2024-01-10 11:12:00 +0800
 tags: ["Linux/系統管理"]
-notion_id: a1b1759055f24260a1568d28b2709c1a
 ---
 
 ### 使用wget或curl下載源碼，下載前請先安裝wget或curl，不知道版本可查看[源碼列表](https://go.dev/dl/)：

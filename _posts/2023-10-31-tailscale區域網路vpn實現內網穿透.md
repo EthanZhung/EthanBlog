@@ -3,7 +3,6 @@ title: "tailscale區域網路VPN實現內網穿透"
 date: 2023-10-31 16:34:00 +0800
 tags: ["Linux/系統管理"]
 description: "Tailscale是一款基於WireGuard技術開發的虛擬區域網路（virtual LAN）VPN軟體，可將多個裝置組成虛擬內網，方便互相連線，存取共享資源。"
-notion_id: cd373088473649cbb41956d6ce6b9263
 ---
 
 ## Tailscale介紹

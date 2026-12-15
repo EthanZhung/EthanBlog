@@ -3,7 +3,6 @@ title: "Jetson Nano安裝Pytorch GPU版本"
 date: 2023-12-05 13:25:00 +0800
 tags: ["AI自動化"]
 description: "參考Nvidia官方文件https://forums.developer.nvidia.com/t/pytorch-for-jetson/72048："
-notion_id: 3e17d1ecd98d499088c93efddf68f0d5
 ---
 
 ## 安裝前條件：

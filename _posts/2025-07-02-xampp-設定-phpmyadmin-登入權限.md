@@ -2,7 +2,6 @@
 title: "Xampp 設定 phpmyadmin 登入權限"
 date: 2025-07-02 09:04:00 +0800
 tags: ["後端/伺服器部署"]
-notion_id: 22458258d5618031b357f011e606dc69
 ---
 
 1. 先開啟 Xampp 控制面板，並啟用 `Apache` 及 `MySQL`

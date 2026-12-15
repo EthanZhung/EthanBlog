@@ -3,7 +3,6 @@ title: "如何在 Lightsail 部署 react 專案"
 date: 2023-03-10 08:01:00 +0800
 tags: ["後端/伺服器部署"]
 description: "以下兩個指令分為兩個部分，首先更新軟體包列表確保獲得Apache 2的最新版本和軟體相容性，接著下載和安裝Apache 2："
-notion_id: 6dd60233cdb246e3a8652a3a2ca4e778
 ---
 
 ## 🔸安裝 Apache2

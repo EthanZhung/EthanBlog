@@ -3,7 +3,6 @@ title: "網頁前端(html、css、javascript)基礎設定"
 date: 2023-08-14 14:36:00 +0800
 tags: ["前端"]
 description: "具有語意的HTML元素，透過具有語意的HTML元素，來結構化頁面，使代碼更具可讀性與維護性。"
-notion_id: 37588acb8a034446817494812d9bc4dc
 ---
 
 ## HTML

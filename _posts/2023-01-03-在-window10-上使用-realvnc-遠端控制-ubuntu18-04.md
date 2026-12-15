@@ -3,7 +3,6 @@ title: "在 Window10 上使用 RealVNC 遠端控制 Ubuntu18.04"
 date: 2023-01-03 14:41:00 +0800
 tags: ["Linux/系統管理"]
 description: "本文主要說明如何在Ubuntu18.04架設realVNC伺服器，並在Window10使用VNC Viewer來遠端操控。"
-notion_id: cbfdf9c65eaf417c848d7c813239d8ea
 ---
 
 ## 🔸前言

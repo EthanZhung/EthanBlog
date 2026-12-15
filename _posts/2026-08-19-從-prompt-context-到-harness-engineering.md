@@ -3,7 +3,6 @@ title: "從 Prompt、Context 到 Harness Engineering"
 date: 2026-08-19 10:16:00 +0800
 tags: []
 description: "最近有一個名為 Harness Engineering 的概念逐漸受到關注。不過，我看到不少文章只是堆疊名詞與概念，讀完之後，對實際工作似乎沒有太大幫助。"
-notion_id: 3c158258d561805faaded01eee2361de
 ---
 
 ### AI Agent 工程的三個層次
