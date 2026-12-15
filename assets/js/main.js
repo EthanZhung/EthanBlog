@@ -36,3 +36,39 @@
     if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
   });
 })();
+
+// 手機選單
+(function () {
+  var btn = document.querySelector('.menu-toggle'), nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+})();
+
+// 文章目錄（寬螢幕顯示）
+(function () {
+  var box = document.getElementById('toc'), aside = document.querySelector('.toc');
+  if (!box) return;
+  var hs = document.querySelectorAll('.prose h2[id], .prose h3[id]');
+  if (hs.length < 3) return;
+  hs.forEach(function (h) {
+    var a = document.createElement('a');
+    a.href = '#' + h.id; a.textContent = h.textContent.replace(/^[\s🔸🔹⭕🔺]+/u, '');
+    a.className = h.tagName === 'H3' ? 'lv3' : 'lv2';
+    box.appendChild(a);
+  });
+  aside.hidden = false;
+  aside.parentElement.classList.add('has-toc');
+  var links = box.querySelectorAll('a');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  hs.forEach(function (h) { io.observe(h); });
+})();

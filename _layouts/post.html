@@ -14,7 +14,12 @@ layout: default
     {% endif %}
   </header>
 
-  <div class="prose">{{ content }}</div>
+  <div class="post-body">
+    <div class="prose">{{ content }}</div>
+    <aside class="toc" aria-label="目錄" hidden>
+      <div class="toc-inner"><p class="toc-title">目錄</p><nav id="toc"></nav></div>
+    </aside>
+  </div>
 
   <nav class="post-nav">
     {% if page.previous %}
