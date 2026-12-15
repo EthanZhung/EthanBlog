@@ -45,6 +45,10 @@ bundle install && bundle exec jekyll serve
 
 到倉庫 Settings → Collaborators 邀請對方（需 Write 權限），對方用自己的 token 登入即可。移除 Collaborator 就會立刻失去編輯權限。
 
+### 標籤
+
+文章的標籤從清單下拉挑選（可多選）。清單存在 `_data/tags.yml`，要新增標籤請到後台左側「設定 → 標籤管理」加入，儲存後回到文章就能選。
+
 ### 注意
 
 - 內文若含有 `{{` 或 `{%`（例如 Vue 範本），請把整段包在 `{% raw %}` … `{% endraw %}` 之間，否則 Jekyll 會建置失敗。
