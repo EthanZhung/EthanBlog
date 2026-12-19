@@ -4,6 +4,7 @@ backend:
   name: github
   repo: EthanZhung/EthanBlog
   branch: main
+  base_url: https://sveltia-cms-auth.twiot.workers.dev
   squash_merges: true
   commit_messages:
     create: "新增文章：{{slug}}"
